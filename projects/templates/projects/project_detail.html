@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if project %}{{ project.title }}{% else %}Проект не найден{% endif %}
+{% endblock %}
+{% block content %}
+    {% if project %}
+    <div class="card room-card">
+        <div class="card-body">
+            <h1 class="card-title">{{ project.title }}</h1>
+            <p class="card-text"><strong>ID:</strong> {{ project.id }}</p>
+            <p class="card-text"><strong>Студент:</strong> {{ project.student }}</p>
+            <p class="card-text"><strong>Руководитель:</strong> {{ project.supervisor }}</p>
+        </div>
+    </div>
+    {% else %}
+    <h1 class="text-danger">Проект не найден</h1>
+    <p>Проект с указанным идентификатором отсутствует.</p>
+    {% endif %}
+    <a href="{% url 'projects:projects_list' %}" class="btn btn-outline-secondary mt-3">Назад к списку</a>
+{% endblock %}

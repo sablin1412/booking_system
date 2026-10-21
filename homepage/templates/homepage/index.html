@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Главная — Сервис проектов{% endblock %}
+{% block content %}
+<h1 class="display-4">Учет проектов</h1>
+<p class="lead">Система управления студенческими проектами.</p>
+<p>Основные разделы:</p>
+<a href="{% url 'projects:projects_list' %}" class="btn btn-primary me-2">Проекты</a>
+<a href="{% url 'stages:stages_list' %}" class="btn btn-secondary">Этапы</a>
+{% endblock %}

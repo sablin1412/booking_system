@@ -1,0 +1,7 @@
+<article class="card room-card mb-3">
+    <div class="card-body">
+        <h2 class="card-title">{{ project.title|default:"Без названия" }}</h2>
+        <p class="card-text">Студент: {{ project.student }}</p>
+        <a href="{% url 'projects:project_detail' project.id %}" class="btn btn-primary">Подробнее</a>
+    </div>
+</article>

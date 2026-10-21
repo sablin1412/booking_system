@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Этапы выполнения{% endblock %}
+{% block content %}
+<h1>Этапы выполнения</h1>
+<ul class="list-group mt-3">
+    {% for stage in stages %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <a href="{% url 'stages:stage_detail' stage.id %}">{{ stage.project.title }} — {{ stage.stage_name }}</a>
+        {% include "stages/includes/stage_status.html" %}
+    </li>
+    {% empty %}
+        <li class="list-group-item">Этапы не найдены.</li>
+    {% endfor %}
+</ul>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}
+    {% if stage %}Этап №{{ stage.id }}{% else %}Этап не найден{% endif %}
+{% endblock %}
+{% block content %}
+    {% if stage %}
+    <div class="card room-card">
+        <div class="card-body">
+            <h1 class="card-title">Этап №{{ stage.id }}</h1>
+            <p class="card-text"><strong>Проект:</strong> {{ stage.project.title }}</p>
+            <p class="card-text"><strong>Название этапа:</strong> {{ stage.stage_name }}</p>
+            <p class="card-text"><strong>Статус:</strong> {% include "stages/includes/stage_status.html" %}</p>
+        </div>
+    </div>
+    {% else %}
+    <h1 class="text-danger">Этап не найден</h1>
+    <p>Этап с указанным идентификатором отсутствует.</p>
+    {% endif %}
+    <a href="{% url 'stages:stages_list' %}" class="btn btn-outline-secondary mt-3">Назад к списку</a>
+{% endblock %}

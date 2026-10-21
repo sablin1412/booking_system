@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Проекты{% endblock %}
+{% block content %}
+<h1>Учебные проекты</h1>
+<p>Всего проектов: {{ projects|length }}</p>
+<div class="mt-3">
+    {% for project in projects %}
+        {% include "projects/includes/project_card.html" %}
+    {% empty %}
+        <p>Проекты не найдены.</p>
+    {% endfor %}
+</div>
+{% endblock %}

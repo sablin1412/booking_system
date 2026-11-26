@@ -1,32 +1,29 @@
-import sqlite3
-from django.shortcuts import render
-
-DB_PATH = "data/db.sqlite"
+from django.db.models import Q
+from django.shortcuts import get_object_or_404, render
+from projects.models import Project
 
 
 def projects_list(request):
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    projects = conn.execute(
-        "SELECT id, title, student, supervisor FROM projects ORDER BY title;"
-    ).fetchall()
-    conn.close()
-    return render(
-        request, "projects/projects_list.html", {"projects": projects}
-    )
+    """Список проектов с поиском по названию и студенту."""
+    query = request.GET.get("q", "").strip()
+    projects = Project.objects.order_by("title")
+    if query:
+        projects = projects.filter(
+            Q(title__icontains=query) | Q(student__icontains=query)
+        )
+    context = {
+        "projects": projects,
+        "query": query,
+    }
+    return render(request, "projects/projects_list.html", context)
 
 
 def project_detail(request, project_id):
-    conn = sqlite3.connect(DB_PATH)
-    conn.row_factory = sqlite3.Row
-    project = conn.execute(
-        "SELECT id, title, student, supervisor FROM projects WHERE id = ?;",
-        [project_id]
-    ).fetchone()
-    conn.close()
-    return render(
-        request,
-        "projects/project_detail.html",
-        {"project": project},
-        status=404 if project is None else 200
-    )
+    """Карточка проекта и его этапы через обратную связь."""
+    project = get_object_or_404(Project, pk=project_id)
+    stages = project.stages.exclude(status="Отменено").order_by("pk")
+    context = {
+        "project": project,
+        "stages": stages,
+    }
+    return render(request, "projects/project_detail.html", context)

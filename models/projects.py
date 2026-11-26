@@ -1,47 +1,24 @@
-class Project:
-    """Класс учебного проекта."""
-
-    def __init__(
-        self, proj_id: int, title: str, student: str, supervisor: str
-    ) -> None:
-        """Создать объект проекта."""
-        self.id = proj_id
-        self.title = title
-        self.student = student
-        self.supervisor = supervisor
-
-    def __str__(self) -> str:
-        """Вернуть строковое представление проекта."""
-        return (
-            f"[{self.id}] {self.title} | Студент: {self.student} | "
-            f"Руковод: {self.supervisor}"
-        )
+from django.db import models
 
 
-def add_project(
-    projects: list[Project], proj_id: int, title: str,
-    student: str, supervisor: str
-) -> None:
-    """Создать и добавить новый объект проекта в список."""
-    new_project = Project(proj_id, title, student, supervisor)
-    projects.append(new_project)
+class Project(models.Model):
+    title = models.CharField(
+        max_length=200,
+        verbose_name="Название проекта",
+    )
+    student = models.CharField(
+        max_length=200,
+        verbose_name="Студент",
+    )
+    supervisor = models.CharField(
+        max_length=200,
+        verbose_name="Руководитель",
+    )
 
+    def __str__(self):
+        return self.title
 
-def find_project(projects: list[Project], query: str) -> list[Project]:
-    """Найти проекты по подстроке названия."""
-    return [p for p in projects if query.lower() in p.title.lower()]
-
-
-def filter_by_supervisor(
-    projects: list[Project], supervisor_name: str
-) -> list[Project]:
-    """Отобрать проекты конкретного руководителя."""
-    return [
-        p for p in projects
-        if supervisor_name.lower() in p.supervisor.lower()
-    ]
-
-
-def sort_projects_by_title(projects: list[Project]) -> list[Project]:
-    """Отсортировать проекты по алфавиту."""
-    return sorted(projects, key=lambda p: p.title)
+    class Meta:
+        ordering = ["title"]
+        verbose_name = "Проект"
+        verbose_name_plural = "Проекты"

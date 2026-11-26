@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Статистика проектов{% endblock %}
+{% block content %}
+<h1>Статистика по проектам</h1>
+<p class="lead">Всего этапов: {{ total_stages }} | В работе: {{ active_stages }}</p>
+
+<div class="mt-3">
+    {% for item in statistics %}
+    <article class="card room-card mb-3">
+        <div class="card-body">
+            <h2 class="card-title">{{ item.title }}</h2>
+            <p class="card-text">Всего этапов: {{ item.stages_count }}</p>
+            <p class="card-text">Завершено: {{ item.completed_count }}</p>
+        </div>
+    </article>
+    {% empty %}
+    <p>Проекты отсутствуют.</p>
+    {% endfor %}
+</div>
+{% endblock %}
